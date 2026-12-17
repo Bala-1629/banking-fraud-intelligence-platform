@@ -1,15 +1,33 @@
-spring:
-  application:
-    name: transaction-service
-
 server:
   port: 8081
+
+spring:
+  application:
+    name: banking-fraud-platform
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/banking_db
+    username: root
+    password: 8698
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info
+
   endpoint:
     health:
-      show-details: never
+      show-details: always
