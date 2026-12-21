@@ -19,6 +19,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 
 import com.banking.transaction.event.TransactionCreatedEvent;
 
@@ -115,6 +118,7 @@ public class TransactionService {
     // GET TRANSACTION BY ID
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "transactions", key = "#id")
     public TransactionResponse getTransactionById(UUID id) {
 
         Transaction transaction = getTransaction(id);
@@ -134,6 +138,7 @@ public class TransactionService {
 
     // UPDATE TRANSACTION
 
+    @CachePut(cacheNames = "transactions", key = "#id")
     public TransactionResponse updateTransaction(
             UUID id,
             UpdateTransactionRequest request) {
@@ -154,6 +159,7 @@ public class TransactionService {
 
     // DELETE TRANSACTION
 
+    @CacheEvict(cacheNames = "transactions", key = "#id")
     public void deleteTransaction(UUID id) {
 
         Transaction transaction = getTransaction(id);

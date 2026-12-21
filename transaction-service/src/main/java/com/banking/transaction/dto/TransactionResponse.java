@@ -2,6 +2,7 @@ package com.banking.transaction.dto;
 
 import com.banking.transaction.entity.TransactionStatus;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -26,5 +27,5 @@ public record TransactionResponse(
 
         LocalDateTime updatedAt
 
-) {
+) implements Serializable {
 }
