@@ -1,16 +1,16 @@
-package com.banking.transactionservice.service;
+package com.banking.transaction.service;
 
-import com.banking.transactionservice.dto.CreateTransactionRequest;
-import com.banking.transactionservice.dto.UpdateTransactionRequest;
-import com.banking.transactionservice.dto.TransactionResponse;
+import com.banking.transaction.dto.CreateTransactionRequest;
+import com.banking.transaction.dto.UpdateTransactionRequest;
+import com.banking.transaction.dto.TransactionResponse;
 
-import com.banking.transactionservice.entity.Transaction;
-import com.banking.transactionservice.entity.TransactionStatus;
+import com.banking.transaction.entity.Transaction;
+import com.banking.transaction.entity.TransactionStatus;
 
-import com.banking.transactionservice.exception.IdempotencyConflictException;
-import com.banking.transactionservice.exception.ResourceNotFoundException;
+import com.banking.transaction.exception.IdempotencyConflictException;
+import com.banking.transaction.exception.ResourceNotFoundException;
 
-import com.banking.transactionservice.repository.TransactionRepository;
+import com.banking.transaction.repository.TransactionRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,7 +18,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.context.ApplicationEventPublisher;
+
+import com.banking.transaction.event.TransactionCreatedEvent;
+
+import java.time.Instant;
 import java.util.UUID;
+
 
 @Service
 @Transactional
@@ -26,10 +32,14 @@ public class TransactionService {
 
     private final TransactionRepository transactionRepository;
 
+    private final ApplicationEventPublisher eventPublisher;
+
     public TransactionService(
-            TransactionRepository transactionRepository) {
+            TransactionRepository transactionRepository,
+            ApplicationEventPublisher eventPublisher) {
 
         this.transactionRepository = transactionRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     // CREATE TRANSACTION
@@ -69,6 +79,35 @@ public class TransactionService {
 
         Transaction savedTransaction =
                 transactionRepository.save(transaction);
+
+        // Create Kafka event payload
+
+        TransactionCreatedEvent event =
+                new TransactionCreatedEvent(
+
+                        UUID.randomUUID(),
+
+                        savedTransaction.getId(),
+
+                        savedTransaction.getAccountId(),
+
+                        savedTransaction.getAmount(),
+
+                        savedTransaction.getCurrency(),
+
+                        savedTransaction.getMerchantId(),
+
+                        savedTransaction.getCountry(),
+
+                        savedTransaction.getStatus().name(),
+
+                        Instant.now()
+                );
+
+        // Publish Spring application event.
+        // Kafka publishing happens after database commit.
+
+        eventPublisher.publishEvent(event);
 
         return mapToResponse(savedTransaction);
     }

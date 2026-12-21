@@ -1,4 +1,4 @@
-package com.banking.transactionservice.dto;
+package com.banking.transaction.dto;
 
 import jakarta.validation.constraints.*;
 

@@ -1,10 +1,10 @@
-package com.banking.transactionservice.controller;
+package com.banking.transaction.controller;
 
-import com.banking.transactionservice.dto.CreateTransactionRequest;
-import com.banking.transactionservice.dto.UpdateTransactionRequest;
-import com.banking.transactionservice.dto.TransactionResponse;
+import com.banking.transaction.dto.CreateTransactionRequest;
+import com.banking.transaction.dto.UpdateTransactionRequest;
+import com.banking.transaction.dto.TransactionResponse;
 
-import com.banking.transactionservice.service.TransactionService;
+import com.banking.transaction.service.TransactionService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

@@ -1,6 +1,5 @@
-package com.banking.transactionservice.entity;
+package com.banking.transaction.entity;
 
-import com.banking.transactionservice.entity.TransactionStatus;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

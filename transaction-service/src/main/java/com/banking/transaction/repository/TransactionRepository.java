@@ -1,6 +1,6 @@
-package com.banking.transactionservice.repository;
+package com.banking.transaction.repository;
 
-import com.banking.transactionservice.entity.Transaction;
+import com.banking.transaction.entity.Transaction;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

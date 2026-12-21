@@ -1,6 +1,6 @@
-package com.banking.transactionservice.dto;
+package com.banking.transaction.dto;
 
-import com.banking.transactionservice.entity.TransactionStatus;
+import com.banking.transaction.entity.TransactionStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

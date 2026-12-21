@@ -1,4 +1,4 @@
-package com.banking.transactionservice.exception;
+package com.banking.transaction.exception;
 
 import java.time.LocalDateTime;
 import java.util.Map;

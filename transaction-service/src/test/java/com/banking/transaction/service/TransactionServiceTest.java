@@ -1,12 +1,12 @@
-package com.banking.transactionservice.service;
+package com.banking.transaction.service;
 
-import com.banking.transactionservice.dto.CreateTransactionRequest;
-import com.banking.transactionservice.dto.TransactionResponse;
+import com.banking.transaction.dto.CreateTransactionRequest;
+import com.banking.transaction.dto.TransactionResponse;
 
-import com.banking.transactionservice.entity.Transaction;
+import com.banking.transaction.entity.Transaction;
 
-import com.banking.transactionservice.exception.IdempotencyConflictException;
-import com.banking.transactionservice.repository.TransactionRepository;
+import com.banking.transaction.exception.IdempotencyConflictException;
+import com.banking.transaction.repository.TransactionRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

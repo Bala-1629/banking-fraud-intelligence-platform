@@ -1,4 +1,4 @@
-package com.banking.transactionservice.exception;
+package com.banking.transaction.exception;
 
 public class ResourceNotFoundException
         extends RuntimeException {
